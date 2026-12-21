@@ -11,8 +11,9 @@ export default async function CollectionList(props: PageProps<"/admin/[collectio
   const admin = await getAdmin();
   let rows: Record<string, unknown>[] = [];
   if (admin.supabase) {
-    const { data } = await admin.supabase.from(col.table).select("*").order(col.order.column, { ascending: col.order.ascending });
-    rows = data ?? [];
+    const columns = ["id", "published", col.titleField, col.subtitleField].filter(Boolean).join(", ");
+    const { data } = await admin.supabase.from(col.table).select(columns).order(col.order.column, { ascending: col.order.ascending });
+    rows = (data as unknown as Record<string, unknown>[]) ?? [];
   }
 
   return (

@@ -21,9 +21,9 @@ export async function proxy(request: NextRequest) {
     },
   });
 
-  const {
-    data: { user },
-  } = await supabase.auth.getUser();
+  // getClaims() memeriksa token secara lokal (cepat) dan memperbarui sesi bila perlu
+  const { data } = await supabase.auth.getClaims();
+  const user = data?.claims ?? null;
 
   const isLogin = request.nextUrl.pathname.startsWith("/admin/login");
   if (!user && !isLogin) {
