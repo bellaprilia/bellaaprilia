@@ -1,26 +1,156 @@
 @import "tailwindcss";
+@import "@fontsource/dm-sans/400.css";
+@import "@fontsource/dm-sans/500.css";
+@import "@fontsource/dm-sans/600.css";
+@import "@fontsource/dm-sans/700.css";
+@import "@fontsource/playfair-display/400.css";
+@import "@fontsource/playfair-display/500.css";
+@import "@fontsource/playfair-display/400-italic.css";
+@import "@fontsource/playfair-display/500-italic.css";
+@import "@fontsource/caveat/500.css";
+@import "@fontsource/caveat/600.css";
+@import "@fontsource/dm-mono/400.css";
+@import "@fontsource/dm-mono/500.css";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
+/* Warna & huruf utama situs. Ubah di sini untuk mengganti tema. */
+@theme {
+  --color-cream: #fffbf7;
+  --color-ink: #2a1f24;
+  --color-ink-soft: #5a4a50;
+  --color-muted: #6e5a60;
+  --color-rose: #a8495e;
+  --color-rose-dark: #7e3346;
+  --color-rose-light: #f2b8c4;
+  --color-blush: #fde7ec;
+  --color-petal: #e3a3b1;
+  --color-butter: #fbf1d3;
+  --color-sage: #e6efe4;
+  --color-sage-soft: #f4f7f1;
+  --color-sage-dark: #4f6b52;
+  --color-leaf: #9db59f;
+  --color-plum: #3b2531;
+  --color-plum-line: #6b4a58;
+
+  --font-sans: "DM Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-serif: "Playfair Display", Georgia, serif;
+  --font-hand: "Caveat", cursive;
+  --font-mono: "DM Mono", ui-monospace, monospace;
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+html {
+  overflow-x: clip;
+  background: var(--color-cream);
+  color: var(--color-ink);
+  scroll-behavior: auto;
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  overflow-x: clip;
+  font-family: var(--font-sans);
+  line-height: 1.65;
+}
+
+::selection {
+  background: var(--color-blush);
+  color: var(--color-rose-dark);
+}
+
+a {
+  text-underline-offset: 3px;
+}
+
+:focus-visible {
+  outline: 2px solid var(--color-rose);
+  outline-offset: 3px;
+  border-radius: 6px;
+}
+
+/* Lenis (scroll halus) */
+html.lenis,
+html.lenis body {
+  height: auto;
+}
+.lenis.lenis-smooth {
+  scroll-behavior: auto !important;
+}
+.lenis.lenis-stopped {
+  overflow: hidden;
+}
+
+/* Tipografi artikel (Catatan) */
+.prose-bella {
+  font-size: 1.075rem;
+  color: var(--color-ink-soft);
+}
+.prose-bella > * + * {
+  margin-top: 1.1em;
+}
+.prose-bella h2 {
+  font-family: var(--font-serif);
+  font-size: 1.9rem;
+  line-height: 1.2;
+  color: var(--color-ink);
+  margin-top: 1.8em;
+}
+.prose-bella h3 {
+  font-family: var(--font-serif);
+  font-size: 1.45rem;
+  color: var(--color-ink);
+  margin-top: 1.5em;
+}
+.prose-bella a {
+  color: var(--color-rose);
+  text-decoration: underline;
+}
+.prose-bella ul,
+.prose-bella ol {
+  padding-left: 1.4em;
+}
+.prose-bella ul {
+  list-style: disc;
+}
+.prose-bella ol {
+  list-style: decimal;
+}
+.prose-bella li + li {
+  margin-top: 0.4em;
+}
+.prose-bella blockquote {
+  border-left: 3px solid var(--color-petal);
+  padding-left: 1em;
+  font-family: var(--font-hand);
+  font-size: 1.6rem;
+  line-height: 1.3;
+  color: var(--color-rose);
+}
+.prose-bella code {
+  font-family: var(--font-mono);
+  background: var(--color-blush);
+  padding: 0.1em 0.35em;
+  border-radius: 5px;
+  font-size: 0.9em;
+}
+.prose-bella pre {
+  background: var(--color-ink);
+  color: var(--color-cream);
+  padding: 1em 1.2em;
+  border-radius: 14px;
+  overflow-x: auto;
+}
+.prose-bella pre code {
+  background: transparent;
+  color: inherit;
+}
+.prose-bella img {
+  border-radius: 16px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
 }
