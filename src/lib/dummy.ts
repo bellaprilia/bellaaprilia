@@ -1,6 +1,6 @@
 // Data contoh. Dipakai selama Supabase belum dihubungkan (atau tabelnya masih kosong).
 // Setelah Supabase aktif, semua isi diatur dari dashboard /admin.
-import type { PortfolioItem, Post, Recommendation, Resource } from "./types";
+import type { Book, PortfolioItem, Post, Recommendation, Resource } from "./types";
 
 export const dummyPosts: Post[] = [
   {
@@ -296,6 +296,42 @@ export const dummyRecommendations: Recommendation[] = [
     platform: "Tokopedia",
     price_label: "± Rp80 ribuan",
     sort_order: 6,
+    published: true,
+  },
+];
+
+export const dummyBooks: Book[] = [
+  {
+    id: "b1",
+    title: "Contoh: Judul Buku Pertama",
+    author: "Nama Penulis",
+    cover_url: null,
+    review: "Contoh review singkat. Ganti dengan kesanmu sendiri lewat dashboard.",
+    rating: 9,
+    link_url: null,
+    sort_order: 1,
+    published: true,
+  },
+  {
+    id: "b2",
+    title: "Contoh: Judul Buku Kedua",
+    author: "Nama Penulis",
+    cover_url: null,
+    review: "Satu atau dua kalimat saja sudah cukup.",
+    rating: 8,
+    link_url: null,
+    sort_order: 2,
+    published: true,
+  },
+  {
+    id: "b3",
+    title: "Contoh: Judul Buku Ketiga",
+    author: "Nama Penulis",
+    cover_url: null,
+    review: "Ceritakan bagian yang paling kamu suka.",
+    rating: 10,
+    link_url: null,
+    sort_order: 3,
     published: true,
   },
 ];

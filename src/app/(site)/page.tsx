@@ -5,7 +5,8 @@ import { HorizontalPortfolio } from "@/components/site/HorizontalPortfolio";
 import { DrawIcon, Lotus, Tulip, type IconName } from "@/components/site/icons";
 import { CountUp, Magnetic, Parallax, Reveal, Stagger, StaggerItem, TiltCard, VelocityMarquee } from "@/components/site/motion";
 import { Eyebrow, SectionHeading } from "@/components/site/ui";
-import { getPortfolio, getPosts, getRecommendations, getResources } from "@/lib/data";
+import { getBooks, getPortfolio, getPosts, getRecommendations, getResources } from "@/lib/data";
+import { BookCard } from "@/components/site/books";
 import { site, topics } from "@/lib/site";
 
 export const revalidate = 60;
@@ -18,11 +19,12 @@ const explore: { href: string; icon: IconName; title: string; text: string; tint
 ];
 
 export default async function HomePage() {
-  const [posts, portfolio, resources, recommendations] = await Promise.all([
+  const [posts, portfolio, resources, recommendations, books] = await Promise.all([
     getPosts(),
     getPortfolio(),
     getResources(),
     getRecommendations(),
+    getBooks(),
   ]);
 
   return (
@@ -132,6 +134,21 @@ export default async function HomePage() {
           Sebagian tautan adalah tautan afiliasi. Kalau kamu membeli lewat tautan tersebut, aku mendapat
           komisi kecil tanpa biaya tambahan untukmu.
         </p>
+      </section>
+
+      {/* Rak Buku */}
+      <section className="border-y-[1.5px] border-ink bg-[#FBF1F3]">
+        <div className="mx-auto max-w-6xl px-5 py-24">
+          <SectionHeading eyebrow="Rak Buku" title="Buku yang aku" italic="rekomendasikan" link={{ href: "/rekomendasi#buku", label: "Lihat semua buku" }} />
+          <Reveal delay={0.15} className="mt-2">
+            <span className="font-hand text-[26px] text-rose">lengkap dengan review singkat dariku</span>
+          </Reveal>
+          <Stagger className="mt-8 grid gap-5 lg:grid-cols-2">
+            {books.slice(0, 4).map((b, i) => (
+              <StaggerItem key={b.id}><BookCard book={b} index={i} /></StaggerItem>
+            ))}
+          </Stagger>
+        </div>
       </section>
 
       <HorizontalPortfolio items={portfolio} />

@@ -86,3 +86,8 @@ insert into public.recommendations (name, category, description, image_url, affi
 ('Contoh: Pulpen gel warna pastel', 'Alat Tulis & Jurnal', 'Membuat catatan lebih rapi dan menyenangkan dibaca ulang.', null, '#', 'Shopee', '± Rp30 ribuan', 5, true),
 ('Contoh: Mouse nirkabel senyap', 'Kerja & Kuliah', 'Klik tanpa suara, cocok untuk kerja di ruangan bersama.', null, '#', 'Tokopedia', '± Rp80 ribuan', 6, true);
 
+
+insert into public.books (title, author, review, rating, link_url, sort_order, published) values
+('Contoh: Judul Buku Pertama', 'Nama Penulis', 'Contoh review singkat. Ganti dengan kesanmu sendiri lewat dashboard.', 9, null, 1, true),
+('Contoh: Judul Buku Kedua', 'Nama Penulis', 'Satu atau dua kalimat saja sudah cukup.', 8, null, 2, true),
+('Contoh: Judul Buku Ketiga', 'Nama Penulis', 'Ceritakan bagian yang paling kamu suka.', 10, null, 3, true);

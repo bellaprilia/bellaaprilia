@@ -77,6 +77,19 @@ create table if not exists public.recommendations (
   created_at timestamptz not null default now()
 );
 
+create table if not exists public.books (
+  id uuid primary key default gen_random_uuid(),
+  title text not null,
+  author text,
+  cover_url text,
+  review text,
+  rating int check (rating between 1 and 10),
+  link_url text,
+  sort_order int not null default 0,
+  published boolean not null default true,
+  created_at timestamptz not null default now()
+);
+
 create table if not exists public.messages (
   id uuid primary key default gen_random_uuid(),
   name text not null check (char_length(name) between 1 and 120),
@@ -92,6 +105,7 @@ alter table public.posts           enable row level security;
 alter table public.portfolio       enable row level security;
 alter table public.resources       enable row level security;
 alter table public.recommendations enable row level security;
+alter table public.books           enable row level security;
 alter table public.messages        enable row level security;
 
 -- admins: hanya admin yang boleh melihat daftar admin
@@ -102,7 +116,7 @@ create policy "admins dibaca admin" on public.admins for select using (public.is
 do $$
 declare t text;
 begin
-  foreach t in array array['posts','portfolio','resources','recommendations'] loop
+  foreach t in array array['posts','portfolio','resources','recommendations','books'] loop
     execute format('drop policy if exists "publik membaca yang terbit" on public.%I', t);
     execute format('create policy "publik membaca yang terbit" on public.%I for select using (published or public.is_admin())', t);
     execute format('drop policy if exists "admin mengelola" on public.%I', t);

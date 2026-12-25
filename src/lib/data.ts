@@ -1,8 +1,8 @@
 // Pengambil data untuk halaman publik.
 // Kalau Supabase belum terhubung atau tabel masih kosong, data contoh yang dipakai.
-import { dummyPortfolio, dummyPosts, dummyRecommendations, dummyResources } from "./dummy";
+import { dummyBooks, dummyPortfolio, dummyPosts, dummyRecommendations, dummyResources } from "./dummy";
 import { publicClient } from "./supabase/public";
-import type { PortfolioItem, Post, Recommendation, Resource } from "./types";
+import type { Book, PortfolioItem, Post, Recommendation, Resource } from "./types";
 
 async function fromTable<T>(
   table: string,
@@ -47,5 +47,8 @@ export const getRecommendations = () =>
     column: "sort_order",
     ascending: true,
   });
+
+export const getBooks = () =>
+  fromTable<Book>("books", dummyBooks, { column: "sort_order", ascending: true });
 
 export { formatDate } from "./format";

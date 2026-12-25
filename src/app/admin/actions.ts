@@ -47,6 +47,7 @@ export async function saveItem(collectionKey: string, id: string | null, _prev: 
     const value = typeof raw === "string" ? raw.trim() : "";
     if (f.required && !value) return { ok: false, message: `${f.label} wajib diisi.` };
     if (f.type === "number") row[f.name] = value ? Number(value) : 0;
+    else if (f.type === "rating") row[f.name] = value ? Math.min(10, Math.max(1, Number(value))) : null;
     else if (f.type === "datetime") row[f.name] = value ? new Date(value).toISOString() : new Date().toISOString();
     else row[f.name] = value || null;
   }

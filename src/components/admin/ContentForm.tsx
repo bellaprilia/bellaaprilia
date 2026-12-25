@@ -97,6 +97,8 @@ export function ContentForm({
         return <ImageField name={f.name} initial={v ? String(v) : ""} folder={col.key} />;
       case "markdown":
         return <MarkdownField name={f.name} initial={String(v ?? "")} />;
+      case "rating":
+        return <RatingField name={f.name} initial={Number(v ?? 0)} />;
     }
   };
 
@@ -170,6 +172,53 @@ function MarkdownField({ name, initial }: { name: string; initial: string }) {
         <div className="prose-bella min-h-[300px] bg-white p-6">
           <ReactMarkdown remarkPlugins={[remarkGfm]}>{value || "_Belum ada isi._"}</ReactMarkdown>
         </div>
+      )}
+    </div>
+  );
+}
+
+/** Pilih rating 1–10 dengan mengklik tulip */
+function RatingField({ name, initial }: { name: string; initial: number }) {
+  const [value, setValue] = useState(initial);
+  const [hover, setHover] = useState(0);
+  const shown = hover || value;
+  return (
+    <div className="flex flex-wrap items-center gap-3">
+      <input type="hidden" name={name} value={value || ""} />
+      <div className="flex" role="radiogroup" aria-label="Rating" onMouseLeave={() => setHover(0)}>
+        {Array.from({ length: 10 }, (_, i) => {
+          const n = i + 1;
+          const filled = n <= shown;
+          return (
+            <button
+              key={n}
+              type="button"
+              role="radio"
+              aria-checked={value === n}
+              aria-label={`${n} dari 10`}
+              onClick={() => setValue(n)}
+              onMouseEnter={() => setHover(n)}
+              className="p-0.5 transition-transform hover:scale-125"
+            >
+              <svg viewBox="0 0 16 20" className="h-7 w-6" aria-hidden>
+                <path d="M8 11v8" stroke={filled ? "#7E9A80" : "#C9B9BE"} strokeWidth="1.4" strokeLinecap="round" />
+                <path
+                  d="M8 11C4 11 2.5 8 3 3.5 4.5 5 5.6 5.4 6.3 4.4L8 1.5 9.7 4.4C10.4 5.4 11.5 5 13 3.5 13.5 8 12 11 8 11z"
+                  fill={filled ? "#E98FA3" : "none"}
+                  stroke={filled ? "#A8495E" : "#C9B9BE"}
+                  strokeWidth="1.2"
+                  strokeLinejoin="round"
+                />
+              </svg>
+            </button>
+          );
+        })}
+      </div>
+      <span className="font-mono text-sm text-muted">{value ? `${value}/10` : "belum dinilai"}</span>
+      {value > 0 && (
+        <button type="button" onClick={() => setValue(0)} className="text-xs text-muted hover:text-rose-dark">
+          hapus
+        </button>
       )}
     </div>
   );

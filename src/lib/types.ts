@@ -57,3 +57,15 @@ export type Message = {
   is_read: boolean;
   created_at: string;
 };
+
+export type Book = {
+  id: string;
+  title: string;
+  author: string | null;
+  cover_url: string | null;
+  review: string | null;
+  rating: number | null;
+  link_url: string | null;
+  sort_order: number;
+  published: boolean;
+};

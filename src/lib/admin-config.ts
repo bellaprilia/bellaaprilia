@@ -6,7 +6,7 @@ import {
   resourceCategories,
 } from "./site";
 
-export type FieldType = "text" | "slug" | "textarea" | "markdown" | "select" | "url" | "image" | "boolean" | "number" | "datetime";
+export type FieldType = "text" | "slug" | "textarea" | "markdown" | "select" | "url" | "image" | "boolean" | "number" | "datetime" | "rating";
 
 export type Field = {
   name: string;
@@ -90,6 +90,26 @@ export const collections: Collection[] = [
       { name: "affiliate_url", label: "Link affiliate", type: "url", required: true },
       { name: "platform", label: "Platform", type: "text", placeholder: "Shopee, TikTok Shop, Tokopedia..." },
       { name: "price_label", label: "Kisaran harga", type: "text", placeholder: "± Rp50 ribuan" },
+      { name: "sort_order", label: "Urutan", type: "number" },
+      { name: "published", label: "Tampilkan", type: "boolean" },
+    ],
+  },
+  {
+    key: "buku",
+    table: "books",
+    label: "Rak Buku",
+    singular: "buku",
+    titleField: "title",
+    subtitleField: "author",
+    order: { column: "sort_order", ascending: true },
+    publicPath: () => "/rekomendasi#buku",
+    fields: [
+      { name: "title", label: "Judul buku", type: "text", required: true },
+      { name: "author", label: "Penulis", type: "text" },
+      { name: "cover_url", label: "Sampul buku", type: "image", help: "Kalau kosong, sampul dibuat otomatis dari judul." },
+      { name: "rating", label: "Rating", type: "rating", help: "Klik tulip untuk memberi nilai 1–10." },
+      { name: "review", label: "Review singkat", type: "textarea", help: "Cukup 1–2 kalimat." },
+      { name: "link_url", label: "Link buku / affiliate (opsional)", type: "url" },
       { name: "sort_order", label: "Urutan", type: "number" },
       { name: "published", label: "Tampilkan", type: "boolean" },
     ],
