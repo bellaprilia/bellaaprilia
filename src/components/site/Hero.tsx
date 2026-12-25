@@ -3,7 +3,7 @@ import { motion, useScroll, useSpring, useTransform } from "motion/react";
 import Image from "next/image";
 import Link from "next/link";
 import { useRef } from "react";
-import { Blossom } from "./icons";
+import { Lotus } from "./icons";
 import { FallingPetals, Magnetic, ScrollSticker, WordsReveal } from "./motion";
 
 export function Hero() {
@@ -103,7 +103,7 @@ export function Hero() {
             animate={{ y: [0, -14, 0], rotate: [0, 20, 0] }}
             transition={{ duration: 6, repeat: Infinity, ease: "easeInOut" }}
           >
-            <Blossom className="h-9 w-9" color="#9DB59F" />
+            <Lotus className="h-auto w-14" color="#9DB59F" fill="#E6EFE4" />
           </motion.div>
         </div>
       </div>

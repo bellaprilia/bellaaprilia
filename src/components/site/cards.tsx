@@ -2,7 +2,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { formatDate } from "@/lib/format";
 import type { PortfolioItem, Post, Recommendation, Resource } from "@/lib/types";
-import { Blossom } from "./icons";
+import { Lotus, Tulip } from "./icons";
 import { TiltCard } from "./motion";
 import { Tag } from "./ui";
 
@@ -26,14 +26,9 @@ function Cover({ src, alt, tintKey, aspect = "aspect-[4/3]" }: { src: string | n
   }
   return (
     <div aria-hidden className={`relative ${aspect} overflow-hidden ${tintFor(tintKey)}`}>
-      <svg viewBox="0 0 200 200" className="absolute -right-8 -top-10 h-[115%] w-auto opacity-80 transition-transform duration-[1200ms] group-hover:rotate-[35deg]">
-        {[0, 72, 144, 216, 288].map((deg) => (
-          <ellipse key={deg} cx="100" cy="58" rx="30" ry="46" fill="#fff" fillOpacity="0.55" stroke="#E3A3B1" strokeWidth="1.2" transform={`rotate(${deg} 100 100)`} />
-        ))}
-        <circle cx="100" cy="100" r="16" fill="#F2B8C4" stroke="#A8495E" strokeWidth="1.2" />
-      </svg>
-      <Blossom className="absolute bottom-[14%] left-[12%] h-12 w-12 transition-transform duration-700 group-hover:-rotate-90" color="#9DB59F" />
-      <Blossom className="absolute left-[34%] top-[22%] h-6 w-6" color="#A8495E" />
+      <Lotus className="absolute -right-6 bottom-[8%] w-[62%] transition-transform duration-[1200ms] group-hover:-translate-y-2 group-hover:scale-105" color="#E3A3B1" fill="#ffffff" />
+      <Tulip className="absolute bottom-[10%] left-[12%] h-16 w-auto origin-bottom transition-transform duration-700 group-hover:-rotate-6" />
+      <Tulip className="absolute bottom-[10%] left-[24%] h-11 w-auto origin-bottom transition-transform duration-700 group-hover:rotate-6" fill="#FDE7EC" />
     </div>
   );
 }

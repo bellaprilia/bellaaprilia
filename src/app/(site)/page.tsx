@@ -2,7 +2,7 @@ import Link from "next/link";
 import { PostCard, RecommendationCard, ResourceCard } from "@/components/site/cards";
 import { Hero } from "@/components/site/Hero";
 import { HorizontalPortfolio } from "@/components/site/HorizontalPortfolio";
-import { Blossom, DrawIcon, type IconName } from "@/components/site/icons";
+import { DrawIcon, Lotus, Tulip, type IconName } from "@/components/site/icons";
 import { CountUp, Magnetic, Parallax, Reveal, Stagger, StaggerItem, TiltCard, VelocityMarquee } from "@/components/site/motion";
 import { Eyebrow, SectionHeading } from "@/components/site/ui";
 import { getPortfolio, getPosts, getRecommendations, getResources } from "@/lib/data";
@@ -38,7 +38,7 @@ export default async function HomePage() {
       {/* Tentang singkat */}
       <section id="tentang" className="relative mt-6 overflow-hidden bg-blush">
         <Parallax speed={0.3} className="pointer-events-none absolute -right-10 top-10 opacity-60">
-          <Blossom className="h-40 w-40" color="#E3A3B1" />
+          <Lotus className="h-auto w-56" color="#E3A3B1" fill="#FFF3F5" />
         </Parallax>
         <div className="mx-auto flex max-w-6xl flex-wrap items-center gap-12 px-5 py-24">
           <Reveal className="flex min-w-0 flex-[1_1_440px] flex-col gap-4">
@@ -144,10 +144,10 @@ export default async function HomePage() {
       {/* Ajakan terhubung */}
       <section className="relative overflow-hidden border-t-[1.5px] border-ink bg-blush">
         <Parallax speed={0.4} className="pointer-events-none absolute left-[6%] top-10">
-          <Blossom className="h-16 w-16" color="#C47585" />
+          <Tulip className="h-24 w-auto" />
         </Parallax>
         <Parallax speed={-0.3} className="pointer-events-none absolute bottom-10 right-[8%]">
-          <Blossom className="h-24 w-24" color="#9DB59F" />
+          <Lotus className="h-auto w-32" color="#9DB59F" fill="#E6EFE4" />
         </Parallax>
         <div className="mx-auto flex max-w-3xl flex-col items-center gap-5 px-5 py-28 text-center">
           <Reveal><span className="font-hand text-[34px] leading-none text-rose">let&apos;s connect!</span></Reveal>

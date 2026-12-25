@@ -72,8 +72,7 @@ export function GrowingStem() {
   // Kuncup muncul di ujung batang, lalu mekar
   const budScale = useTransform(p, [0.7, 0.85], [0, 1]);
   const bloom = useTransform(p, [0.86, 1], [0, 1]);
-  const centerScale = useTransform(bloom, [0, 1], [0.4, 1]);
-  const flowerRotate = useTransform(bloom, [0, 1], [-25, 0]);
+  const centerScale = useTransform(bloom, [0, 1], [0.8, 1.08]);
 
   const leaves = [
     { top: "78%", side: "right", v: leaf1 },
@@ -85,7 +84,7 @@ export function GrowingStem() {
   return (
     <div
       aria-hidden
-      className="pointer-events-none fixed bottom-0 left-0 top-[72px] z-30 w-[18px] md:left-1 md:w-[48px] xl:left-3 xl:w-[84px]"
+      className="pointer-events-none fixed bottom-0 left-0 top-[72px] z-30 w-[32px] md:left-1 md:w-[48px] xl:left-3 xl:w-[84px]"
     >
       {/* Batang: terbuka dari bawah ke atas (pakai clip agar garis tetap rapi di semua ukuran layar) */}
       <motion.div className="absolute inset-0" style={{ clipPath: stemClip }}>
@@ -94,9 +93,9 @@ export function GrowingStem() {
             d="M20 800 C 10 690, 30 590, 20 480 S 10 260, 20 70"
             fill="none"
             stroke="#7E9A80"
-            strokeWidth="2"
             strokeLinecap="round"
             vectorEffect="non-scaling-stroke"
+            className="[stroke-width:3.5px] xl:[stroke-width:4.5px]"
           />
         </svg>
       </motion.div>
@@ -105,7 +104,7 @@ export function GrowingStem() {
       {leaves.map((l, i) => (
         <motion.div
           key={i}
-          className={`absolute w-[14px] md:w-[24px] xl:w-[36px] ${l.side === "left" ? "-translate-x-full" : ""}`}
+          className={`absolute w-[16px] md:w-[26px] xl:w-[38px] ${l.side === "left" ? "-translate-x-full" : ""}`}
           style={{ top: l.top, left: "50%", scale: l.v, originX: l.side === "right" ? 0 : 1, originY: 1 }}
         >
           <svg viewBox="0 0 40 24" className={`block h-auto w-full ${l.side === "left" ? "-scale-x-100" : ""}`}>
@@ -115,40 +114,38 @@ export function GrowingStem() {
         </motion.div>
       ))}
 
-      {/* Kuncup → mekar */}
+      {/* Kuncup tulip → mekar. Pangkal bunga tepat di ujung batang. */}
       <motion.div
-        className="absolute left-1/2 top-[8.75%] h-[70px] w-[70px] -translate-x-[13%] -translate-y-1/2 md:-translate-x-1/2 md:h-[92px] md:w-[92px] xl:h-[132px] xl:w-[132px] 2xl:h-[160px] 2xl:w-[160px]"
-        style={{ scale: budScale, rotate: flowerRotate }}
+        className="absolute left-1/2 top-[8.75%] h-[60px] w-[60px] -translate-x-1/2 -translate-y-full md:h-[92px] md:w-[92px] xl:h-[132px] xl:w-[132px] 2xl:h-[160px] 2xl:w-[160px]"
+        style={{ scale: budScale, originX: 0.5, originY: 1 }}
       >
-        <svg viewBox="-50 -50 100 100" className="h-full w-full overflow-visible">
-          {/* kelopak hijau penutup kuncup */}
-          <path d="M-10 22C-16 10-12-2 0-6 12-2 16 10 10 22z" fill="#C9DCC9" stroke="#7E9A80" strokeWidth="1.5" />
-          {[0, 72, 144, 216, 288].map((deg, i) => (
-            <Petal key={deg} angle={deg} index={i} bloom={bloom} />
-          ))}
-          <motion.circle r="9" fill="#F7D774" stroke="#A8495E" strokeWidth="1.5" style={{ scale: centerScale }} />
+        <svg viewBox="-50 -50 100 100" className="h-full w-full overflow-visible" strokeLinejoin="round">
+          <path d="M0 50V36" stroke="#7E9A80" strokeWidth="5" strokeLinecap="round" />
+          <TulipPetal side={-1} bloom={bloom} />
+          <TulipPetal side={1} bloom={bloom} />
+          <motion.path
+            d="M0 38C-15 36-19 8-11-26-7-16-3-15 0-32 3-15 7-16 11-26 19 8 15 36 0 38Z"
+            fill="#F2B8C4"
+            stroke="#A8495E"
+            strokeWidth="2"
+            style={{ scaleX: centerScale, originX: 0.5, originY: 1 }}
+          />
         </svg>
       </motion.div>
     </div>
   );
 }
 
-function Petal({ angle, index, bloom }: { angle: number; index: number; bloom: MotionValue<number> }) {
-  // Saat kuncup: semua kelopak menguncup ke atas dan kecil. Saat mekar: menyebar ke sudutnya masing-masing.
-  const closedAngle = (index - 2) * 8;
-  const rotate = useTransform(bloom, [0, 1], [closedAngle, angle]);
-  const scaleY = useTransform(bloom, [0, 1], [0.55, 1]);
-  const scaleX = useTransform(bloom, [0, 1], [0.45, 1]);
+/** Kelopak samping tulip: menutup saat kuncup, membuka ke luar saat mekar */
+function TulipPetal({ side, bloom }: { side: -1 | 1; bloom: MotionValue<number> }) {
+  const rotate = useTransform(bloom, [0, 1], [side * 4, side * 34]);
   return (
-    <motion.ellipse
-      cx="0"
-      cy="-22"
-      rx="13"
-      ry="22"
-      fill={index % 2 ? "#F2B8C4" : "#FDE7EC"}
-      stroke="#C47585"
-      strokeWidth="1.4"
-      style={{ rotate, scaleX, scaleY, originX: 0.5, originY: 1 }}
+    <motion.path
+      d={side === -1 ? "M0 38C-20 37-30 8-21-22-11-12-4 6 0 38Z" : "M0 38C20 37 30 8 21-22 11-12 4 6 0 38Z"}
+      fill={side === 1 ? "#E98FA3" : "#FDE7EC"}
+      stroke="#A8495E"
+      strokeWidth="2"
+      style={{ rotate, originX: side === 1 ? 0 : 1, originY: 1 }}
     />
   );
 }
@@ -399,13 +396,10 @@ export function ScrollSticker({ text, className }: { text: string; className?: s
             {text}
           </textPath>
         </text>
-        <path
-          d="M60 74V56M60 66c-4-1-6-4-7-8 4 1 6 4 7 8zM60 56c-5 0-7-5-5-10 2 2 4 2 5 0 1 2 3 2 5 0 2 5 0 10-5 10z"
-          fill="none"
-          stroke="#A8495E"
-          strokeWidth="1.6"
-          strokeLinecap="round"
-        />
+        <g fill="none" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round">
+          <path d="M60 78V60M60 72c-4-1-7-4-7-8 4 1 7 4 7 8z" stroke="#7E9A80" />
+          <path d="M60 60c-7 0-10-5-9-13 3 3 5 3 6 1l3-6 3 6c1 2 3 2 6-1 1 8-2 13-9 13z" stroke="#A8495E" fill="#F2B8C4" />
+        </g>
       </svg>
     </motion.div>
   );

@@ -9,9 +9,9 @@ const paths = {
   spark: ["M22 4v10", "M22 30v10", "M4 22h10", "M30 22h10", "M10 10l6 6", "M28 28l6 6", "M34 10l-6 6", "M16 28l-6 6"],
   mail: ["M4 10h36v24H4z", "M4 10l18 14 18-14"],
   flower: [
-    "M22 40V22",
-    "M22 32c-5-2-8-6-8-11 5 1 8 5 8 11z",
-    "M22 22c-6 0-9-7-6-14 3 3 5 3 6 0 1 3 3 3 6 0 3 7 0 14-6 14z",
+    "M22 22v18",
+    "M22 34c-5-1-8-5-8-10 5 1 8 5 8 10z",
+    "M22 22c-7 0-10-6-9-14 3 3 5 3 6 1l3-5 3 5c1 2 3 2 6-1 1 8-2 14-9 14z",
   ],
   heart: ["M22 37S6 27 6 16a8 8 0 0 1 16-2 8 8 0 0 1 16 2c0 11-16 21-16 21z"],
 } as const;
@@ -64,32 +64,37 @@ export function DrawIcon({
   );
 }
 
-/** Bunga hias kecil */
-export function Blossom({ className = "", color = "#E3A3B1" }: { className?: string; color?: string }) {
+/** Bunga teratai (lotus) hias */
+export function Lotus({ className = "", color = "#C47585", fill = "#FDE7EC" }: { className?: string; color?: string; fill?: string }) {
   return (
-    <svg viewBox="0 0 34 34" fill="none" stroke={color} strokeWidth="1.5" aria-hidden className={className}>
-      <circle cx="17" cy="17" r="4" />
-      <path d="M17 13c-2-6 2-9 0-11M17 21c2 6-2 9 0 11M13 17c-6-2-9 2-11 0M21 17c6 2 9-2 11 0" />
+    <svg viewBox="0 0 48 34" fill={fill} fillOpacity="0.85" stroke={color} strokeWidth="1.4" strokeLinejoin="round" aria-hidden className={className}>
+      <path d="M24 28C15 29 7 26 2 19 10 18 18 21 24 28z" />
+      <path d="M24 28C33 29 41 26 46 19 38 18 30 21 24 28z" />
+      <path d="M24 28C17 26 12 20 11 10 18 12 22 18 24 28z" />
+      <path d="M24 28C31 26 36 20 37 10 30 12 26 18 24 28z" />
+      <path d="M24 3C29 10 29 20 24 28 19 20 19 10 24 3z" />
+      <path d="M13 32h22" fill="none" />
     </svg>
   );
 }
 
-export function Tulip({ className = "" }: { className?: string }) {
+/** Bunga tulip hias */
+export function Tulip({ className = "", color = "#A8495E", fill = "#F2B8C4", leaf = "#7E9A80" }: { className?: string; color?: string; fill?: string; leaf?: string }) {
   return (
-    <svg viewBox="0 0 120 170" fill="none" strokeWidth="1.5" strokeLinecap="round" aria-hidden className={className}>
-      <path d="M60 168C60 130 58 100 60 62" stroke="#7E9A80" />
-      <path d="M60 128c-20-8-30-22-32-38 17 4 28 18 32 38zM60 106c20-8 30-22 32-38-16 4-28 18-32 38z" stroke="#7E9A80" />
-      <path d="M60 62c-14-2-20-16-16-32 6 8 11 10 16 2 5 8 10 6 16-2 4 16-2 30-16 32z" stroke="#C47585" />
+    <svg viewBox="0 0 32 48" fill="none" strokeWidth="1.4" strokeLinecap="round" strokeLinejoin="round" aria-hidden className={className}>
+      <path d="M16 20V46" stroke={leaf} />
+      <path d="M16 38C10 36 7 31 7 25 12 27 15 31 16 38z" stroke={leaf} fill="#E6EFE4" />
+      <path d="M16 20C9 20 6 14 7 5 10 8 12 9 13 7L16 2 19 7C20 9 22 8 25 5 26 14 23 20 16 20z" stroke={color} fill={fill} fillOpacity="0.85" />
     </svg>
   );
 }
 
 export function Logo({ className = "" }: { className?: string }) {
   return (
-    <svg width="28" height="28" viewBox="0 0 28 28" fill="none" stroke="#A8495E" strokeWidth="1.6" strokeLinecap="round" aria-hidden className={className}>
+    <svg width="28" height="28" viewBox="0 0 28 28" fill="none" stroke="#A8495E" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" aria-hidden className={className}>
       <path d="M14 26V14" />
-      <path d="M14 20c-3-1-5-3-5.5-6 3 .5 5 2.5 5.5 6z" />
-      <path d="M14 14c-3.5-.5-5-3.5-4-7.5 1.5 1.5 2.8 2 4 0 1.2 2 2.5 1.5 4 0 1 4-.5 7-4 7.5z" />
+      <path d="M14 22c-3-.5-5-2.5-5-5.5 3 .5 5 2.5 5 5.5z" />
+      <path d="M14 14c-4 0-6-3-5.5-8 1.7 1.6 3 1.7 3.7.6L14 3l1.8 3.6c.7 1.1 2 1 3.7-.6.5 5-1.5 8-5.5 8z" />
     </svg>
   );
 }
