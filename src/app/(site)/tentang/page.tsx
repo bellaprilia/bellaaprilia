@@ -57,7 +57,7 @@ export default function AboutPage() {
             </p>
           </Reveal>
           <Reveal delay={0.3} className="flex flex-wrap gap-3 pt-2">
-            <a href={site.cvUrl} className="rounded-full bg-ink px-6 py-3 text-base font-semibold text-cream no-underline">Unduh CV</a>
+            <a href={site.cvUrl} download="CV Bella Aprilia.pdf" className="rounded-full bg-ink px-6 py-3 text-base font-semibold text-cream no-underline">Unduh CV</a>
             <Link href="/portofolio" className="rounded-full border-[1.5px] border-ink px-6 py-3 text-base font-semibold text-ink no-underline">Lihat portofolio</Link>
           </Reveal>
         </div>

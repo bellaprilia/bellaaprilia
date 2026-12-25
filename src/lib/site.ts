@@ -8,7 +8,7 @@ export const site = {
   location: "Bogor",
   email: "bellaapriliabella37@gmail.com",
   social: {
-    linkedin: "https://www.linkedin.com/in/bella-aprilia",
+    linkedin: "https://www.linkedin.com/in/bellaprllia/",
     instagram: "https://www.instagram.com/", // ganti dengan akun Instagram Bella
   },
   cvUrl: "/cv-bella-aprilia.pdf", // taruh file CV di folder public dengan nama ini

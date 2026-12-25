@@ -24,6 +24,7 @@ export function Footer() {
           <a href={site.social.linkedin} target="_blank" rel="noreferrer" className="w-fit text-[#E8D3D9] no-underline hover:text-cream">LinkedIn ↗</a>
           <a href={site.social.instagram} target="_blank" rel="noreferrer" className="w-fit text-[#E8D3D9] no-underline hover:text-cream">Instagram ↗</a>
           <Link href="/kontak" className="w-fit text-[#E8D3D9] no-underline hover:text-cream">Kirim pesan</Link>
+          <a href={site.cvUrl} download="CV Bella Aprilia.pdf" className="w-fit text-[#E8D3D9] no-underline hover:text-cream">Unduh CV ↓</a>
         </div>
       </div>
       <div className="border-t border-white/10">

@@ -51,9 +51,14 @@ export default async function HomePage() {
               lingkungan kampus sejak 2022. Di sela itu, aku suka belajar hal baru, terutama soal AI dan
               cara bekerja yang lebih rapi, lalu membagikannya ke teman-teman.
             </p>
-            <Link href="/tentang" className="group w-fit py-2 font-semibold text-rose no-underline">
-              Cerita lengkapnya <span className="inline-block transition-transform group-hover:translate-x-1">→</span>
-            </Link>
+            <div className="flex flex-wrap items-center gap-3 pt-1">
+              <a href={site.cvUrl} download="CV Bella Aprilia.pdf" className="rounded-full bg-ink px-5 py-2.5 font-semibold text-cream no-underline transition-transform hover:-translate-y-0.5">
+                Unduh CV
+              </a>
+              <Link href="/tentang" className="group w-fit px-2 py-2 font-semibold text-rose no-underline">
+                Cerita lengkapnya <span className="inline-block transition-transform group-hover:translate-x-1">→</span>
+              </Link>
+            </div>
           </Reveal>
           <Stagger className="grid min-w-0 flex-[1_1_340px] grid-cols-2 gap-4">
             <StaggerItem>

@@ -25,8 +25,9 @@ export default function ContactPage() {
             { href: site.social.linkedin, label: "LinkedIn", text: "Jejaring profesional", icon: "portfolio" as const },
             { href: site.social.instagram, label: "Instagram", text: "Konten edukasi AI & keseharian", icon: "spark" as const },
             { href: `mailto:${site.email}`, label: "Email", text: site.email, icon: "mail" as const },
+            { href: site.cvUrl, label: "Unduh CV", text: "Format PDF", icon: "notes" as const, download: true },
           ].map((c) => (
-            <a key={c.label} href={c.href} target="_blank" rel="noreferrer" className="group flex items-center gap-4 rounded-[18px] border-[1.5px] border-ink bg-white p-5 text-ink no-underline transition-transform hover:-translate-y-1">
+            <a key={c.label} href={c.href} {...("download" in c ? { download: "CV Bella Aprilia.pdf" } : { target: "_blank", rel: "noreferrer" })} className="group flex items-center gap-4 rounded-[18px] border-[1.5px] border-ink bg-white p-5 text-ink no-underline transition-transform hover:-translate-y-1">
               <DrawIcon name={c.icon} size={36} />
               <span className="flex min-w-0 flex-col">
                 <span className="font-bold">{c.label}</span>
