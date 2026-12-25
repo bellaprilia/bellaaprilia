@@ -2,6 +2,7 @@
 // Kumpulan komponen animasi yang dipakai di seluruh situs.
 import Lenis from "lenis";
 import {
+  type MotionValue,
   MotionConfig,
   animate,
   motion,
@@ -51,37 +52,104 @@ export function ScrollProgress() {
   );
 }
 
-/** Batang bunga di sisi kiri yang tumbuh mengikuti scroll (layar lebar saja) */
+/**
+ * Batang bunga di sisi kiri yang tumbuh mengikuti scroll (HP dan PC).
+ * Batangnya memanjang dari bawah ke atas, daun muncul satu per satu,
+ * lalu kuncup di ujung atas perlahan mekar menjelang akhir halaman.
+ */
 export function GrowingStem() {
   const { scrollYProgress } = useScroll();
-  const length = useSpring(scrollYProgress, { stiffness: 80, damping: 25 });
-  const leaf1 = useTransform(scrollYProgress, [0.15, 0.25], [0, 1]);
-  const leaf2 = useTransform(scrollYProgress, [0.4, 0.5], [0, 1]);
-  const leaf3 = useTransform(scrollYProgress, [0.65, 0.75], [0, 1]);
-  const bloom = useTransform(scrollYProgress, [0.88, 1], [0, 1]);
+  const p = useSpring(scrollYProgress, { stiffness: 80, damping: 25, restDelta: 0.001 });
+
+  // Batang
+  const length = useTransform(p, [0, 0.85], [0.04, 1]);
+  const stemClip = useTransform(length, (v) => `inset(${((1 - v) * 100).toFixed(2)}% -40px 0 -40px)`);
+  // Daun (muncul saat batang melewatinya)
+  const leaf1 = useTransform(p, [0.12, 0.22], [0, 1]);
+  const leaf2 = useTransform(p, [0.32, 0.42], [0, 1]);
+  const leaf3 = useTransform(p, [0.52, 0.62], [0, 1]);
+  const leaf4 = useTransform(p, [0.68, 0.78], [0, 1]);
+  // Kuncup muncul di ujung batang, lalu mekar
+  const budScale = useTransform(p, [0.7, 0.85], [0, 1]);
+  const bloom = useTransform(p, [0.86, 1], [0, 1]);
+  const centerScale = useTransform(bloom, [0, 1], [0.4, 1]);
+  const flowerRotate = useTransform(bloom, [0, 1], [-25, 0]);
+
+  const leaves = [
+    { top: "78%", side: "right", v: leaf1 },
+    { top: "60%", side: "left", v: leaf2 },
+    { top: "42%", side: "right", v: leaf3 },
+    { top: "26%", side: "left", v: leaf4 },
+  ] as const;
+
   return (
-    <div aria-hidden className="pointer-events-none fixed bottom-0 left-3 top-0 z-30 hidden w-10 xl:block">
-      <svg viewBox="0 0 40 800" preserveAspectRatio="none" className="h-full w-full overflow-visible">
-        <motion.path
-          d="M20 800 C 8 680, 32 560, 20 440 S 8 200, 20 60"
-          fill="none"
-          stroke="#9DB59F"
-          strokeWidth="1.6"
-          strokeLinecap="round"
-          style={{ pathLength: length }}
-          vectorEffect="non-scaling-stroke"
-        />
-        <motion.path d="M22 640c10-4 16-12 16-22-9 2-15 10-16 22z" fill="#E6EFE4" stroke="#9DB59F" strokeWidth="1.2" style={{ scale: leaf1, originX: "22px", originY: "640px" }} />
-        <motion.path d="M18 440c-10-4-16-12-16-22 9 2 15 10 16 22z" fill="#E6EFE4" stroke="#9DB59F" strokeWidth="1.2" style={{ scale: leaf2, originX: "18px", originY: "440px" }} />
-        <motion.path d="M21 250c10-4 16-12 16-22-9 2-15 10-16 22z" fill="#E6EFE4" stroke="#9DB59F" strokeWidth="1.2" style={{ scale: leaf3, originX: "21px", originY: "250px" }} />
-        <motion.g style={{ scale: bloom, originX: "20px", originY: "60px" }}>
-          <circle cx="20" cy="48" r="5" fill="#FDE7EC" stroke="#A8495E" strokeWidth="1.2" />
-          {[0, 72, 144, 216, 288].map((deg) => (
-            <ellipse key={deg} cx="20" cy="36" rx="5" ry="9" fill="#FDE7EC" stroke="#E3A3B1" strokeWidth="1" transform={`rotate(${deg} 20 48)`} />
+    <div
+      aria-hidden
+      className="pointer-events-none fixed bottom-0 left-0 top-[72px] z-30 w-[18px] md:left-1 md:w-[48px] xl:left-3 xl:w-[84px]"
+    >
+      {/* Batang: terbuka dari bawah ke atas (pakai clip agar garis tetap rapi di semua ukuran layar) */}
+      <motion.div className="absolute inset-0" style={{ clipPath: stemClip }}>
+        <svg viewBox="0 0 40 800" preserveAspectRatio="none" className="h-full w-full overflow-visible">
+          <path
+            d="M20 800 C 10 690, 30 590, 20 480 S 10 260, 20 70"
+            fill="none"
+            stroke="#7E9A80"
+            strokeWidth="2"
+            strokeLinecap="round"
+            vectorEffect="non-scaling-stroke"
+          />
+        </svg>
+      </motion.div>
+
+      {/* Daun */}
+      {leaves.map((l, i) => (
+        <motion.div
+          key={i}
+          className={`absolute w-[14px] md:w-[24px] xl:w-[36px] ${l.side === "left" ? "-translate-x-full" : ""}`}
+          style={{ top: l.top, left: "50%", scale: l.v, originX: l.side === "right" ? 0 : 1, originY: 1 }}
+        >
+          <svg viewBox="0 0 40 24" className={`block h-auto w-full ${l.side === "left" ? "-scale-x-100" : ""}`}>
+            <path d="M1 23C4 9 18 2 39 3 33 17 20 24 1 23z" fill="#E6EFE4" stroke="#7E9A80" strokeWidth="1.4" strokeLinejoin="round" />
+            <path d="M3 21C14 15 24 9 34 6" fill="none" stroke="#9DB59F" strokeWidth="1" />
+          </svg>
+        </motion.div>
+      ))}
+
+      {/* Kuncup → mekar */}
+      <motion.div
+        className="absolute left-1/2 top-[8.75%] h-[70px] w-[70px] -translate-x-[13%] -translate-y-1/2 md:-translate-x-1/2 md:h-[92px] md:w-[92px] xl:h-[132px] xl:w-[132px] 2xl:h-[160px] 2xl:w-[160px]"
+        style={{ scale: budScale, rotate: flowerRotate }}
+      >
+        <svg viewBox="-50 -50 100 100" className="h-full w-full overflow-visible">
+          {/* kelopak hijau penutup kuncup */}
+          <path d="M-10 22C-16 10-12-2 0-6 12-2 16 10 10 22z" fill="#C9DCC9" stroke="#7E9A80" strokeWidth="1.5" />
+          {[0, 72, 144, 216, 288].map((deg, i) => (
+            <Petal key={deg} angle={deg} index={i} bloom={bloom} />
           ))}
-        </motion.g>
-      </svg>
+          <motion.circle r="9" fill="#F7D774" stroke="#A8495E" strokeWidth="1.5" style={{ scale: centerScale }} />
+        </svg>
+      </motion.div>
     </div>
+  );
+}
+
+function Petal({ angle, index, bloom }: { angle: number; index: number; bloom: MotionValue<number> }) {
+  // Saat kuncup: semua kelopak menguncup ke atas dan kecil. Saat mekar: menyebar ke sudutnya masing-masing.
+  const closedAngle = (index - 2) * 8;
+  const rotate = useTransform(bloom, [0, 1], [closedAngle, angle]);
+  const scaleY = useTransform(bloom, [0, 1], [0.55, 1]);
+  const scaleX = useTransform(bloom, [0, 1], [0.45, 1]);
+  return (
+    <motion.ellipse
+      cx="0"
+      cy="-22"
+      rx="13"
+      ry="22"
+      fill={index % 2 ? "#F2B8C4" : "#FDE7EC"}
+      stroke="#C47585"
+      strokeWidth="1.4"
+      style={{ rotate, scaleX, scaleY, originX: 0.5, originY: 1 }}
+    />
   );
 }
 
