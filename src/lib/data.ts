@@ -1,5 +1,5 @@
 // Pengambil data untuk halaman publik.
-// Kalau Supabase belum terhubung atau tabel masih kosong, data contoh yang dipakai.
+// Data contoh hanya dipakai kalau Supabase belum terhubung atau tabelnya gagal dibaca.
 import { dummyBooks, dummyPortfolio, dummyPosts, dummyRecommendations, dummyResources } from "./dummy";
 import { publicClient } from "./supabase/public";
 import type { Book, PortfolioItem, Post, Recommendation, Resource } from "./types";
@@ -20,7 +20,8 @@ async function fromTable<T>(
     console.warn(`[data] gagal membaca tabel ${table}:`, error.message);
     return fallback;
   }
-  return (data as T[]).length ? (data as T[]) : fallback;
+  // Supabase sudah terhubung: tampilkan apa adanya, termasuk kalau kosong (bagian itu akan disembunyikan)
+  return data as T[];
 }
 
 export const getPosts = () =>

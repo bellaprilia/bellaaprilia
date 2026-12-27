@@ -17,14 +17,17 @@ export default async function RecommendationsPage() {
         eyebrow="Rekomendasi"
         title="Yang aku pakai"
         italic="sehari-hari"
-        intro="Barang dan aplikasi yang benar-benar aku pakai untuk kerja, kuliah, dan keseharian."
+        intro="Barang pilihanku yang lucu, berguna, dan ramah di kantong, juga buku-buku yang aku suka."
       />
-      <section className="mx-auto max-w-6xl px-5 pb-10">
-        <div className="mb-10">
-          <ShopeeBanner />
-        </div>
-        <RecommendationsGrid items={items} />
+      <section className="mx-auto max-w-6xl px-5 pb-16">
+        <ShopeeBanner />
+        {items.length > 0 && (
+          <div className="mt-10">
+            <RecommendationsGrid items={items} />
+          </div>
+        )}
       </section>
+      {books.length > 0 && (
       <section id="buku" className="scroll-mt-24 border-y-[1.5px] border-ink bg-[#FBF1F3]">
         <div className="mx-auto max-w-6xl px-5 py-20">
           <SectionHeading eyebrow="Rak Buku" title="Buku yang aku" italic="rekomendasikan" />
@@ -35,6 +38,7 @@ export default async function RecommendationsPage() {
           </Stagger>
         </div>
       </section>
+      )}
       <section className="mx-auto max-w-6xl px-5 py-16">
         <p className="max-w-2xl rounded-2xl border border-dashed border-ink/30 bg-white p-5 text-sm text-ink-soft">
           Sebagian tautan di halaman ini adalah tautan afiliasi. Kalau kamu membeli lewat tautan tersebut,

@@ -109,6 +109,7 @@ export default async function HomePage() {
       </section>
 
       {/* Pojok Belajar */}
+      {resources.length > 0 && (
       <section className="border-y-[1.5px] border-ink bg-sage-soft">
         <div className="mx-auto max-w-6xl px-5 py-24">
           <SectionHeading eyebrow="Pojok Belajar · gratis" title="Ambil, pakai," italic="bagikan" after="." link={{ href: "/belajar", label: "Lihat semua" }} />
@@ -122,25 +123,29 @@ export default async function HomePage() {
           </Stagger>
         </div>
       </section>
+      )}
 
-      {/* Rekomendasi */}
+      {/* Rekomendasi: Koleksiku Shopee, plus kartu favorit kalau ada */}
       <section className="mx-auto max-w-6xl px-5 py-24">
-        <SectionHeading eyebrow="Rekomendasi" title="Yang aku pakai" italic="sehari-hari" link={{ href: "/rekomendasi", label: "Lihat semua rekomendasi" }} />
-        <Stagger className="mt-10 grid grid-cols-2 gap-4 lg:grid-cols-4">
-          {recommendations.slice(0, 4).map((r) => (
-            <StaggerItem key={r.id}><RecommendationCard item={r} /></StaggerItem>
-          ))}
-        </Stagger>
-        <Reveal className="mt-6">
-          <ShopeeBanner compact />
+        <SectionHeading eyebrow="Rekomendasi" title="Yang aku pakai" italic="sehari-hari" />
+        <Reveal className="mt-10">
+          <ShopeeBanner />
         </Reveal>
+        {recommendations.length > 0 && (
+          <Stagger className="mt-6 grid grid-cols-2 gap-4 lg:grid-cols-4">
+            {recommendations.slice(0, 4).map((r) => (
+              <StaggerItem key={r.id}><RecommendationCard item={r} /></StaggerItem>
+            ))}
+          </Stagger>
+        )}
         <p className="mt-6 text-[13px] text-muted">
-          Sebagian tautan adalah tautan afiliasi. Kalau kamu membeli lewat tautan tersebut, aku mendapat
+          Tautan di atas adalah tautan afiliasi. Kalau kamu membeli lewat tautan tersebut, aku mendapat
           komisi kecil tanpa biaya tambahan untukmu.
         </p>
       </section>
 
       {/* Rak Buku */}
+      {books.length > 0 && (
       <section className="border-y-[1.5px] border-ink bg-[#FBF1F3]">
         <div className="mx-auto max-w-6xl px-5 py-24">
           <SectionHeading eyebrow="Rak Buku" title="Buku yang aku" italic="rekomendasikan" link={{ href: "/rekomendasi#buku", label: "Lihat semua buku" }} />
@@ -154,10 +159,12 @@ export default async function HomePage() {
           </Stagger>
         </div>
       </section>
+      )}
 
-      <HorizontalPortfolio items={portfolio} />
+      {portfolio.length > 0 && <HorizontalPortfolio items={portfolio} />}
 
       {/* Catatan */}
+      {posts.length > 0 && (
       <section className="mx-auto max-w-6xl px-5 py-24">
         <SectionHeading eyebrow="Catatan" title="Tulisan" italic="terbaru" link={{ href: "/catatan", label: "Lihat semua catatan" }} />
         <Stagger className="mt-10 grid gap-6 md:grid-cols-3">
@@ -166,6 +173,7 @@ export default async function HomePage() {
           ))}
         </Stagger>
       </section>
+      )}
 
       {/* Ajakan terhubung */}
       <section className="relative overflow-hidden border-t-[1.5px] border-ink bg-blush">
