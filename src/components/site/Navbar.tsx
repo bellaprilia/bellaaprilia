@@ -3,10 +3,9 @@ import { AnimatePresence, motion, useMotionValueEvent, useScroll } from "motion/
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useState } from "react";
-import { navItems } from "@/lib/site";
 import { Logo } from "./icons";
 
-export function Navbar() {
+export function Navbar({ items }: { items: { href: string; label: string }[] }) {
   const pathname = usePathname();
   const [open, setOpen] = useState(false);
   const [hidden, setHidden] = useState(false);
@@ -36,7 +35,7 @@ export function Navbar() {
         </Link>
 
         <nav aria-label="Menu utama" className="hidden items-center gap-1 lg:flex">
-          {navItems.map((item) => {
+          {items.map((item) => {
             const active = pathname.startsWith(item.href);
             return (
               <Link
@@ -90,7 +89,7 @@ export function Navbar() {
               animate="show"
               variants={{ show: { transition: { staggerChildren: 0.05 } } }}
             >
-              {[...navItems, { href: "/kontak", label: "Ayo terhubung" }].map((item) => (
+              {[...items, { href: "/kontak", label: "Ayo terhubung" }].map((item) => (
                 <motion.li key={item.href} variants={{ hidden: { opacity: 0, x: -16 }, show: { opacity: 1, x: 0 } }}>
                   <Link href={item.href} onClick={() => setOpen(false)} className="block rounded-xl px-3 py-3 font-serif text-2xl text-ink no-underline hover:bg-blush">
                     {item.label}

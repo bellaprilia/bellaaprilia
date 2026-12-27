@@ -28,6 +28,11 @@ export default async function HomePage() {
     getBooks(),
   ]);
 
+  const exploreItems = explore.filter((e) =>
+    e.href === "/catatan" ? posts.length > 0 : e.href === "/belajar" ? resources.length > 0 : true,
+  );
+  const exploreCols = ["", "lg:grid-cols-1", "lg:grid-cols-2", "lg:grid-cols-3", "lg:grid-cols-4"][exploreItems.length];
+
   return (
     <>
       <Hero />
@@ -92,8 +97,8 @@ export default async function HomePage() {
       {/* Jelajahi */}
       <section id="jelajahi" className="mx-auto max-w-6xl scroll-mt-24 px-5 py-24">
         <SectionHeading eyebrow="Jelajahi" title="Mau mulai dari" italic="mana" after="?" />
-        <Stagger className="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
-          {explore.map((e) => (
+        <Stagger className={`mt-10 grid gap-5 sm:grid-cols-2 ${exploreCols}`}>
+          {exploreItems.map((e) => (
             <StaggerItem key={e.href}>
               <TiltCard className="h-full">
                 <Link href={e.href} className={`group flex h-full flex-col gap-3 rounded-[20px] border-[1.5px] border-ink p-6 text-ink no-underline ${e.tint}`}>

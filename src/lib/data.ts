@@ -52,4 +52,13 @@ export const getRecommendations = () =>
 export const getBooks = () =>
   fromTable<Book>("books", dummyBooks, { column: "sort_order", ascending: true });
 
+/** Menu yang disembunyikan karena isinya masih kosong */
+export async function getHiddenNav() {
+  const [posts, resources] = await Promise.all([getPosts(), getResources()]);
+  const hidden: string[] = [];
+  if (!posts.length) hidden.push("/catatan");
+  if (!resources.length) hidden.push("/belajar");
+  return hidden;
+}
+
 export { formatDate } from "./format";

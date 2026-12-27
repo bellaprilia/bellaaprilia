@@ -1,7 +1,7 @@
 import Link from "next/link";
-import { navItems, site } from "@/lib/site";
+import { site } from "@/lib/site";
 
-export function Footer() {
+export function Footer({ items }: { items: { href: string; label: string }[] }) {
   return (
     <footer className="bg-ink text-[#E8D3D9]">
       <div className="mx-auto grid max-w-6xl gap-10 px-5 py-14 md:grid-cols-3">
@@ -14,7 +14,7 @@ export function Footer() {
           </p>
         </div>
         <nav aria-label="Menu bawah" className="flex flex-col gap-2 text-sm">
-          {navItems.map((n) => (
+          {items.map((n) => (
             <Link key={n.href} href={n.href} className="w-fit text-[#E8D3D9] no-underline hover:text-cream">
               {n.label}
             </Link>
