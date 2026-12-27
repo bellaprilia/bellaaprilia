@@ -65,8 +65,8 @@ export default async function HomePage() {
           <Stagger className="grid min-w-0 flex-[1_1_340px] grid-cols-2 gap-4">
             <StaggerItem>
               <div className="rounded-2xl border-[1.5px] border-ink bg-cream p-5">
-                <div className="font-serif text-[44px] leading-none"><CountUp to={4} decimals={2} /></div>
-                <div className="mt-1 text-sm text-ink-soft">IPK, sambil bekerja</div>
+                <div className="font-serif text-[44px] leading-none"><CountUp to={250} suffix="+" /></div>
+                <div className="mt-1 text-sm text-ink-soft">peserta workshop AI</div>
               </div>
             </StaggerItem>
             <StaggerItem>

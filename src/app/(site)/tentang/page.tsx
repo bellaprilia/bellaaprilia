@@ -66,7 +66,7 @@ export default function AboutPage() {
       <section className="border-y-[1.5px] border-ink bg-blush">
         <Stagger className="mx-auto grid max-w-6xl grid-cols-2 gap-6 px-5 py-14 md:grid-cols-4">
           {[
-            { n: 4, d: 2, s: "", label: "IPK hingga semester 7" },
+            { n: 8, d: 0, s: "", label: "kegiatan edukasi AI" },
             { n: 250, d: 0, s: "+", label: "peserta workshop AI" },
             { n: 92, d: 0, s: "K+", label: "views konten edukasi" },
             { n: 4, d: 0, s: "", label: "prodi didampingi akreditasi" },
