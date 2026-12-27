@@ -39,12 +39,6 @@ export default async function RecommendationsPage() {
         </div>
       </section>
       )}
-      <section className="mx-auto max-w-6xl px-5 py-16">
-        <p className="max-w-2xl rounded-2xl border border-dashed border-ink/30 bg-white p-5 text-sm text-ink-soft">
-          Sebagian tautan di halaman ini adalah tautan afiliasi. Kalau kamu membeli lewat tautan tersebut,
-          aku mendapat komisi kecil tanpa biaya tambahan untukmu. Terima kasih sudah mendukung!
-        </p>
-      </section>
     </>
   );
 }

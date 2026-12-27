@@ -138,10 +138,6 @@ export default async function HomePage() {
             ))}
           </Stagger>
         )}
-        <p className="mt-6 text-[13px] text-muted">
-          Tautan di atas adalah tautan afiliasi. Kalau kamu membeli lewat tautan tersebut, aku mendapat
-          komisi kecil tanpa biaya tambahan untukmu.
-        </p>
       </section>
 
       {/* Rak Buku */}
