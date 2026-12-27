@@ -10,6 +10,7 @@ export const site = {
   social: {
     linkedin: "https://www.linkedin.com/in/bellaprllia/",
     instagram: "https://www.instagram.com/", // ganti dengan akun Instagram Bella
+    shopee: "https://collshp.com/bellanjabarengbella?share_channel_code=1", // Koleksiku "Bellanja" (affiliate Shopee)
   },
   cvUrl: "/cv-bella-aprilia.pdf", // taruh file CV di folder public dengan nama ini
 };

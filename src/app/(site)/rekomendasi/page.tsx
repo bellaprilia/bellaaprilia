@@ -1,6 +1,7 @@
 import { RecommendationsGrid } from "@/components/site/grids";
 import { PageHero } from "@/components/site/ui";
 import { BookCard } from "@/components/site/books";
+import { ShopeeBanner } from "@/components/site/ShopeeBanner";
 import { Stagger, StaggerItem } from "@/components/site/motion";
 import { SectionHeading } from "@/components/site/ui";
 import { getBooks, getRecommendations } from "@/lib/data";
@@ -19,6 +20,9 @@ export default async function RecommendationsPage() {
         intro="Barang dan aplikasi yang benar-benar aku pakai untuk kerja, kuliah, dan keseharian."
       />
       <section className="mx-auto max-w-6xl px-5 pb-10">
+        <div className="mb-10">
+          <ShopeeBanner />
+        </div>
         <RecommendationsGrid items={items} />
       </section>
       <section id="buku" className="scroll-mt-24 border-y-[1.5px] border-ink bg-[#FBF1F3]">

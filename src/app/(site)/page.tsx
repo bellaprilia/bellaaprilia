@@ -7,6 +7,7 @@ import { CountUp, Magnetic, Parallax, Reveal, Stagger, StaggerItem, TiltCard, Ve
 import { Eyebrow, SectionHeading } from "@/components/site/ui";
 import { getBooks, getPortfolio, getPosts, getRecommendations, getResources } from "@/lib/data";
 import { BookCard } from "@/components/site/books";
+import { ShopeeBanner } from "@/components/site/ShopeeBanner";
 import { site, topics } from "@/lib/site";
 
 export const revalidate = 60;
@@ -130,6 +131,9 @@ export default async function HomePage() {
             <StaggerItem key={r.id}><RecommendationCard item={r} /></StaggerItem>
           ))}
         </Stagger>
+        <Reveal className="mt-6">
+          <ShopeeBanner compact />
+        </Reveal>
         <p className="mt-6 text-[13px] text-muted">
           Sebagian tautan adalah tautan afiliasi. Kalau kamu membeli lewat tautan tersebut, aku mendapat
           komisi kecil tanpa biaya tambahan untukmu.
