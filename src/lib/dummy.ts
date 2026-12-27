@@ -174,8 +174,8 @@ export const dummyPortfolio: PortfolioItem[] = [
     category: "Desain & Konten",
     year: "Berjalan",
     summary:
-      "Menghidupkan kembali akun @faperta_unida_bogor yang sebelumnya tidak aktif hingga mencapai 1.000+ followers, lengkap dengan carousel buatanku sendiri.",
-    content: `Akun Instagram **@faperta_unida_bogor** awalnya tidak aktif. Sejak aku pegang, pengikutnya mencapai **1.000+ followers**, dan semua carousel hijaunya aku desain sendiri dengan Canva.`,
+      "Menghidupkan kembali akun @faperta_unida_bogor yang sebelumnya tidak aktif hingga mencapai 1.300+ followers, lengkap dengan carousel buatanku sendiri.",
+    content: `Akun Instagram **@faperta_unida_bogor** awalnya tidak aktif. Sejak aku pegang, pengikutnya mencapai **1.300+ followers**, dan semua carousel hijaunya aku desain sendiri dengan Canva.`,
     cover_url: "/images/portfolio/instagram-faperta.jpg",
     link_url: "https://www.instagram.com/faperta_unida_bogor/",
     sort_order: 2,

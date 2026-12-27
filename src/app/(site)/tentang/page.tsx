@@ -8,7 +8,7 @@ import { site } from "@/lib/site";
 export const metadata = { title: "Tentang" };
 
 const timeline = [
-  { year: "2022", title: "Mulai bekerja di lingkungan kampus", text: "Belajar mengelola administrasi, data, dan dokumen, ikut mendampingi akreditasi 4 program studi, sekaligus menghidupkan kembali Instagram fakultas hingga 1.000+ followers." },
+  { year: "2022", title: "Mulai bekerja di lingkungan kampus", text: "Belajar mengelola administrasi, data, dan dokumen, ikut mendampingi akreditasi 4 program studi, sekaligus menghidupkan kembali Instagram fakultas hingga 1.300+ followers." },
   { year: "2023", title: "Kuliah Administrasi Publik", text: "Masuk Program Studi Administrasi Publik, FISIP Universitas Djuanda, sambil tetap bekerja." },
   { year: "2024–2025", title: "Belajar dan berbagi", text: "Aktif mempresentasikan karya ilmiah dan meraih Best Presenter di seminar nasional FISIP." },
   { year: "2026", title: "Google Student Ambassador & Mahasiswa Teladan", text: "Mengadakan 8 kegiatan edukasi AI, lalu menerima Chancellor Award sebagai Mahasiswa Teladan." },
@@ -66,7 +66,7 @@ export default function AboutPage() {
       <section className="border-y-[1.5px] border-ink bg-blush">
         <Stagger className="mx-auto grid max-w-6xl grid-cols-2 gap-6 px-5 py-14 md:grid-cols-4">
           {[
-            { n: 1, d: 0, s: "K+", label: "followers Instagram fakultas" },
+            { n: 1.3, d: 1, s: "K+", label: "followers Instagram fakultas" },
             { n: 250, d: 0, s: "+", label: "peserta workshop AI" },
             { n: 92, d: 0, s: "K+", label: "views konten edukasi" },
             { n: 4, d: 0, s: "", label: "prodi didampingi akreditasi" },
